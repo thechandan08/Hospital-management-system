@@ -1,3 +1,9 @@
+// On Vercel the app runs as a serverless function (see api/index.js). Locally it is a normal server.
+if (process.env.VERCEL) {
+  module.exports = require('./api/index');
+  return;
+}
+
 const cfg = require('./config/env');
 const connectDB = require('./config/db');
 const app = require('./app');

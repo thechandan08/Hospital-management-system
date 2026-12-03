@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
+import api from '../api';
 import { useAuth } from '../context/AuthContext';
 import siteConfig from '../siteConfig';
 import SiteIcon from '../site/SiteIcon';
@@ -223,7 +223,7 @@ function Trust() {
 function Doctors() {
   const [docs, setDocs] = useState(null);
   useEffect(() => {
-    axios.get('/api/public/doctors').then((r) => setDocs(r.data)).catch(() => setDocs([]));
+    api.get('/public/doctors').then((r) => setDocs(r.data)).catch(() => setDocs([]));
   }, []);
   return (
     <section className="sec tint" id="doctors">
@@ -258,7 +258,7 @@ function Demo() {
     e.preventDefault();
     setState({ busy: true, ok: '', err: '' });
     try {
-      const { data } = await axios.post('/api/public/enquiry', form);
+      const { data } = await api.post('/public/enquiry', form);
       setState({ busy: false, ok: data.message, err: '' });
       setForm({ name: '', phone: '', email: '', organisation: '', type: 'Hospital', message: '', website: '' });
     } catch (err) {

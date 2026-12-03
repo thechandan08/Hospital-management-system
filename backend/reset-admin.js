@@ -6,11 +6,11 @@ const User = require('./models/User');
 (async () => {
   await mongoose.connect(cfg.mongoUri);
   console.log('Database:', mongoose.connection.name);
-  const email = 'Chandumedi08@gmail.com';
-  const hash = await bcrypt.hash('Chandu@088', 12);
+  const email = 'admin@hospital.com';
+  const hash = await bcrypt.hash('Admin@12345!', 12);
   const user = await User.findOneAndUpdate(
     { email },
-    { name: 'Chanduchamp', password: hash, role: 'admin', isActive: true },
+    { name: 'System Admin', password: hash, role: 'admin', isActive: true },
     { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true }
   );
   console.log('Admin ready:', user.email);

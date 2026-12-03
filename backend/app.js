@@ -14,7 +14,9 @@ app.set('trust proxy', 1); // correct client IPs behind a reverse proxy / load b
 app.disable('x-powered-by');
 
 app.use(helmet()); // secure HTTP headers
-app.use(cors({ origin: cfg.clientUrl, credentials: true }));
+// CLIENT_URL can hold several addresses separated by commas (local site and the deployed site)
+const allowedOrigins = cfg.clientUrl.split(',').map((u) => u.trim().replace(/\/$/, '')).filter(Boolean);
+app.use(cors({ origin: allowedOrigins.length > 1 ? allowedOrigins : allowedOrigins[0], credentials: true }));
 app.use(express.json({ limit: '100kb' }));
 app.use(sanitize);
 if (!process.env.JEST_WORKER_ID && process.env.NODE_ENV !== 'test') app.use(morgan('dev'));

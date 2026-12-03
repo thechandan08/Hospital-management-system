@@ -161,3 +161,12 @@ This project implements the core authentication and access-control patterns, but
 ## Ideas for next steps
 
 Prescriptions and medical history, lab reports, ward and bed management, PDF invoices, email/SMS reminders, linking doctor logins to doctor profiles, automated tests.
+
+## Deploying to Vercel (backend and frontend as two projects)
+
+1. **Database:** create a free cluster on MongoDB Atlas. Under Network Access allow `0.0.0.0/0` (Vercel's addresses change). Copy the `mongodb+srv://...` connection string and put `/hospital_hms` before the `?`.
+2. **Backend project:** import the repo on Vercel with **Root Directory = `backend`**. Add these Environment Variables, then redeploy:
+   `MONGO_URI`, `JWT_SECRET` (long random text), `JWT_EXPIRES_IN=1d`, `NODE_ENV=production`, `CLIENT_URL` (the frontend address, several can be separated by commas).
+3. Check `https://your-backend.vercel.app/api/health`. It must show `{"status":"ok"}`. Then check `/api/public/doctors`. If it says the database cannot be reached, fix `MONGO_URI` or the Atlas network list.
+4. **First admin:** on your own computer set `MONGO_URI` in `backend/.env` to the Atlas string and run `node reset-admin.js` once, then put the local value back.
+5. **Frontend project:** import the same repo with **Root Directory = `frontend`**, Framework = Vite. Add `VITE_API_URL=https://your-backend.vercel.app` and deploy.

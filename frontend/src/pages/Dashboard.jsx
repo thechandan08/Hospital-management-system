@@ -10,6 +10,13 @@ const greeting = () => {
   return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
 };
 
+// "Mr. Chandan" or "Dr. Anil Sharma" should greet as Chandan / Anil, not "Mr." / "Dr."
+const TITLES = /^(mr|mrs|ms|miss|dr|prof|shri|smt)\.?$/i;
+const firstName = (full = '') => {
+  const parts = full.trim().split(/\s+/);
+  return parts.find((w) => !TITLES.test(w)) || parts[0] || '';
+};
+
 // Numbers count up once when the card appears. Skipped for people who prefer less motion.
 function Num({ value, money }) {
   const [shown, setShown] = useState(0);
@@ -127,7 +134,7 @@ export default function Dashboard() {
         <i className="dh-orb a" /><i className="dh-orb b" />
         <div className="dh-main">
           <span className="dh-pill"><Icon name="sparkle" size={14} /> ChanduMedics · {user.role}</span>
-          <h1>{greeting()}, <span>{user.name.split(' ')[0]}</span></h1>
+          <h1>{greeting()}, <span>{firstName(user.name)}</span></h1>
           <p>{new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}. Here is how the hospital looks right now.</p>
           <div className="dh-progress">
             <div className="dh-bar"><i style={{ width: `${pct}%` }} /></div>
